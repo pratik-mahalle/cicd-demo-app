@@ -1,0 +1,13 @@
+diff --git a/.github/workflows/shared-build.yml b/.github/workflows/shared-build.yml
+index 49d9bc8..1e75168 100644
+--- a/.github/workflows/shared-build.yml
++++ b/.github/workflows/shared-build.yml
+@@ -10,7 +10,7 @@ on:
+       base_image:
+         required: false
+         type: string
+-        default: "python:3.11-slim"
++        default: "python:3.99-nonexistent"
+ 
+ jobs:
+   shared-build:

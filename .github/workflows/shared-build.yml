@@ -1,0 +1,25 @@
+# Reusable workflow — simulates a "shared CI template" that multiple
+# downstream pipelines in an org would call. Scenario 3 (config drift)
+# works by changing the base image here and watching unrelated pipelines
+# all break together.
+name: Shared Build Template
+
+on:
+  workflow_call:
+    inputs:
+      base_image:
+        required: false
+        type: string
+        default: "python:3.11-slim"
+
+jobs:
+  shared-build:
+    runs-on: ubuntu-latest
+    container:
+      image: ${{ inputs.base_image }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deps
+        run: pip install -r requirements-dev.txt
+      - name: Run smoke test
+        run: python -c "from app.checkout import app; print('import OK')"

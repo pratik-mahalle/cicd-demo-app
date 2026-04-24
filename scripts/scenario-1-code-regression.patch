@@ -1,0 +1,14 @@
+diff --git a/app/checkout.py b/app/checkout.py
+index f644a2e..6b9393e 100644
+--- a/app/checkout.py
++++ b/app/checkout.py
+@@ -12,7 +12,8 @@ def calculate_total(items, discount_percent=0):
+     """
+     if not items:
+         return 0.0
+-    subtotal = sum(item["price"] * item["quantity"] for item in items)
++    # BUG: should be price * quantity, not price + quantity
++    subtotal = sum(item["price"] + item["quantity"] for item in items)
+     discount = subtotal * (discount_percent / 100)
+     return round(subtotal - discount, 2)
+ 

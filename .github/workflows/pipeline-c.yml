@@ -1,0 +1,10 @@
+name: Pipeline C (uses shared template)
+
+on:
+  push:
+    branches: [main, "scenario/**"]
+  workflow_dispatch:
+
+jobs:
+  call-shared:
+    uses: ./.github/workflows/shared-build.yml

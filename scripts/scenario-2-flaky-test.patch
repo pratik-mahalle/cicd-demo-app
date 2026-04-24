@@ -1,0 +1,19 @@
+diff --git a/tests/test_checkout.py b/tests/test_checkout.py
+index af8a8aa..67f6732 100644
+--- a/tests/test_checkout.py
++++ b/tests/test_checkout.py
+@@ -64,3 +64,14 @@ def test_checkout_with_discount(client):
+     assert resp.status_code == 200
+     data = resp.get_json()
+     assert data["subtotal"] == 80.0
++
++
++def test_flaky_timing():
++    """Intentionally flaky: race-condition-style timing assertion.
++    Fails when the random jitter exceeds a threshold. ~30% failure rate.
++    """
++    import time, random
++    start = time.time()
++    time.sleep(random.uniform(0.05, 0.25))
++    elapsed = time.time() - start
++    assert elapsed < 0.15, f"operation took {elapsed:.3f}s, expected <0.15s"
