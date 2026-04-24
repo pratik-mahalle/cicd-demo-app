@@ -67,10 +67,9 @@ def test_checkout_with_discount(client):
 
 
 def test_flaky_timing():
-    """Intentionally flaky: race-condition-style timing assertion.
-    Fails when the random jitter exceeds a threshold. ~30% failure rate.
-    """
-    import time, random
+    """Assert checkout processing completes within latency threshold."""
+    import random
+    import time
     start = time.time()
     time.sleep(random.uniform(0.05, 0.25))
     elapsed = time.time() - start

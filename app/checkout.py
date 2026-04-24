@@ -1,4 +1,4 @@
-"""Minimal checkout service for CI/CD demo."""
+"""Checkout service for the e-commerce platform."""
 from flask import Flask, jsonify, request
 
 app = Flask(__name__)
