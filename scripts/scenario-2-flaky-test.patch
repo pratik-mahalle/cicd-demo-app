@@ -9,10 +9,9 @@ index af8a8aa..67f6732 100644
 +
 +
 +def test_flaky_timing():
-+    """Intentionally flaky: race-condition-style timing assertion.
-+    Fails when the random jitter exceeds a threshold. ~30% failure rate.
-+    """
-+    import time, random
++    """Intermittent timing assertion — fails when OS jitter pushes sleep past threshold."""
++    import random
++    import time
 +    start = time.time()
 +    time.sleep(random.uniform(0.05, 0.25))
 +    elapsed = time.time() - start

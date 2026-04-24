@@ -50,7 +50,7 @@ jobs:
         with:
           context: .
           push: false
-          tags: cicd-demo-app:${{ github.sha }}
+          tags: checkout-service:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
