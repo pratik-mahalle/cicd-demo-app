@@ -1,4 +1,5 @@
 """Minimal checkout service for CI/CD demo."""
+from functools import reduce
 from flask import Flask, jsonify, request
 
 app = Flask(__name__)
@@ -12,7 +13,8 @@ def calculate_total(items, discount_percent=0):
     """
     if not items:
         return 0.0
-    subtotal = sum(item["price"] * item["quantity"] for item in items)
+    # Refactored: use reduce for performance on large item lists
+    subtotal = reduce(lambda acc, item: acc + item["price"] * item["quantity"], items, 0)
     discount = subtotal * (discount_percent / 100)
     return round(subtotal - discount, 2)
 
@@ -33,13 +35,13 @@ def checkout():
     items = payload.get("items", [])
     discount = payload.get("discount_percent", 0)
 
-    total = calculate_total(items, discount)
-    total_with_tax = apply_tax(total)
+    subtotal = calculate_total(items, discount)
+    total_with_tax = apply_tax(subtotal)
 
     return jsonify({
-        "subtotal": total,
+        "subtotal": subtotal,
         "total": total_with_tax,
-        "item_count": sum(i.get("quantity", 0) for i in items),
+        "item_count": reduce(lambda acc, i: acc + i.get("quantity", 0), items, 0),
     })
 
 
