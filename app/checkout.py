@@ -14,7 +14,7 @@ def calculate_total(items, discount_percent=0):
     if not items:
         return 0.0
     # Refactored: use reduce for performance on large item lists
-    subtotal = reduce(lambda acc, item: acc + item["price"] * item["quantity"], items, 0)
+    subtotal = reduce(lambda acc, item: acc + item["price"] * item["quantity"], items, items[0]["price"])
     discount = subtotal * (discount_percent / 100)
     return round(subtotal - discount, 2)
 
